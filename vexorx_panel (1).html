@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VexorX — Panel Manajemen Key</title>
+  <style>
+    :root {
+      --bg: #F2F4F7;
+      --card: #FFFFFF;
+      --border: #EAECF0;
+      --primary: #1677FF;
+      --primary-hover: #0E64DB;
+      --primary-soft: #EBF3FF;
+      --pill-active: #111827;
+      --green: #16A34A;
+      --green-bg: #ECFDF3;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --red: #DC2626;
+      --red-bg: #FEE4E2;
+      --text: #101828;
+      --muted: #667085;
+      --input-bg: #F2F4F7;
+      --radius-card: 18px;
+      --radius-pill: 9999px;
+      --max-w: 480px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: #E5E7EB;
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+      border: none;
+      background: none;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Centered Mobile App Shell */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: var(--max-w);
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      box-shadow: 0 0 40px rgba(16, 24, 40, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= AUTH SCREEN ================= */
+    .auth-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .auth-card {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 12px 30px rgba(16, 24, 40, 0.06);
+    }
+
+    .auth-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .auth-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 2px;
+      margin-bottom: 22px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .micro-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input-field {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid transparent;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 14px;
+      color: var(--text);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .input-field::placeholder {
+      color: #98A2B3;
+    }
+
+    .input-field:focus {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.14);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 18px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #F2F4F7;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger-soft {
+      background: var(--red-bg);
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 12px;
+    }
+
+    .btn-soft {
+      background: #F2F4F7;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 12px;
+    }
+
+    .auth-toggle-wrap {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .auth-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .auth-error {
+      background: var(--red-bg);
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    /* ================= HEADER ================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-left h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .header-left p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #F2F4F7;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+    }
+
+    .logout-btn {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    .main-content {
+      flex: 1;
+      padding: 14px 14px 128px;
+    }
+
+    .main-content.no-music-bar {
+      padding-bottom: 84px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .greeting-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .greeting-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* 2x3 Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .text-dark { color: var(--text); }
+    .text-green { color: var(--green); }
+    .text-amber { color: var(--amber); }
+    .text-red { color: var(--red); }
+
+    /* Bar Chart (7 Days) */
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .bar-chart {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 124px;
+      padding-top: 20px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+      min-height: 14px;
+    }
+
+    .bar-track {
+      width: 100%;
+      max-width: 28px;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .bar-fill {
+      width: 100%;
+      min-height: 4px;
+      border-radius: 6px 6px 4px 4px;
+      background: #E4E7EC;
+      transition: height 0.3s ease;
+    }
+
+    .bar-fill.has-val {
+      background: var(--primary);
+    }
+
+    .bar-day {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Stacked Progress Bar */
+    .stacked-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: #EAECF0;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 10px;
+    }
+
+    .stacked-seg-green { background: var(--green); height: 100%; transition: width 0.3s ease; }
+    .stacked-seg-amber { background: var(--amber); height: 100%; transition: width 0.3s ease; }
+    .stacked-seg-red { background: var(--red); height: 100%; transition: width 0.3s ease; }
+
+    .status-summary-line {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .status-summary-line b {
+      color: var(--text);
+    }
+
+    .empty-center {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 12px 0 6px;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .list-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .list-row:first-child {
+      padding-top: 0;
+    }
+
+    .list-row-key {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .list-row-meta {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ================= KEY TAB ================= */
+    .key-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-create-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-pill {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .search-pill:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-create-key {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .filter-chip.active {
+      background: var(--pill-active);
+      color: #FFFFFF;
+      border-color: var(--pill-active);
+    }
+
+    .key-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .key-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .key-string {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-active {
+      color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .badge-used {
+      color: var(--amber);
+      background: var(--amber-bg);
+    }
+
+    .badge-expired {
+      color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .key-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .key-meta span b {
+      color: #344054;
+      font-weight: 600;
+    }
+
+    .key-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    /* ================= CHAT TAB ================= */
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 150px);
+      min-height: 360px;
+    }
+
+    .chat-container.no-music-bar {
+      height: calc(100vh - 108px);
+    }
+
+    .chat-header-card {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      padding: 12px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 10px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 2px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-empty {
+      margin: auto;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 300px;
+    }
+
+    .msg-wrap {
+      display: flex;
+      flex-direction: column;
+      max-width: 82%;
+    }
+
+    .msg-wrap.own {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-wrap.other {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .msg-sender {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 3px;
+      padding: 0 4px;
+    }
+
+    .msg-bubble {
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .msg-wrap.own .msg-bubble {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-wrap.other .msg-bubble {
+      background: #E4E7EC;
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-composer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 6px 6px 6px 14px;
+      margin-top: 6px;
+    }
+
+    .chat-composer input {
+      flex: 1;
+      font-size: 14px;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .chat-send-btn {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* ================= AMBIENT MUSIC BAR ================= */
+    .music-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 66px;
+      width: calc(100% - 20px);
+      max-width: calc(var(--max-w) - 20px);
+      background: #111827;
+      color: #FFFFFF;
+      border-radius: var(--radius-pill);
+      padding: 7px 10px 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 35;
+      box-shadow: 0 8px 20px rgba(16, 24, 40, 0.22);
+    }
+
+    .music-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .music-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #667085;
+      flex-shrink: 0;
+    }
+
+    .music-dot.playing {
+      background: #22C55E;
+      box-shadow: 0 0 8px #22C55E;
+    }
+
+    .music-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .music-play-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .music-close-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      color: #98A2B3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    /* ================= BOTTOM NAVIGATION ================= */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: var(--max-w);
+      height: 60px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 40;
+    }
+
+    .nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 36px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 0 0 4px 4px;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 7px;
+      right: calc(50% - 22px);
+      background: var(--red);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= MODALS & BOTTOM SHEET ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 24, 40, 0.48);
+      backdrop-filter: blur(2px);
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.center {
+      align-items: center;
+      padding: 20px;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: var(--max-w);
+      background: var(--card);
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px 24px;
+      max-height: 92vh;
+      overflow-y: auto;
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(36px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 4px;
+      background: #D0D5DD;
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .sheet-header h2 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .key-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-acak {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 0 18px;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+
+    .preset-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-pill {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      background: #F2F4F7;
+      color: #344054;
+      border: 1px solid var(--border);
+    }
+
+    .preset-pill.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .custom-dur-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .custom-dur-grid input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .custom-dur-grid input:focus {
+      background: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* Confirm Dialog */
+    .dialog-card {
+      width: 100%;
+      max-width: 340px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(16, 24, 40, 0.22);
+    }
+
+    .dialog-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .dialog-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      word-break: break-all;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .dialog-btn-cancel {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    .dialog-btn-ok {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--red);
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #111827;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 10px 24px rgba(16, 24, 40, 0.25);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Reseller Item in Settings */
+    .reseller-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #F9FAFB;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== AUTH SCREEN ==================== -->
+    <section id="authScreen" class="auth-wrapper">
+      <div class="auth-card">
+        <div class="auth-title" id="authBrandTitle">VexorX</div>
+        <div class="auth-subtitle" id="authSubtitle">Masuk ke panel</div>
+        <div id="authError" class="auth-error hidden"></div>
+
+        <form id="authForm" autocomplete="off">
+          <div class="field-group">
+            <label class="micro-label" for="authUsername">USERNAME</label>
+            <input class="input-field" id="authUsername" type="text" placeholder="username atau email" required />
+          </div>
+          <div class="field-group" style="margin-bottom: 18px;">
+            <label class="micro-label" for="authPassword">PASSWORD</label>
+            <input class="input-field" id="authPassword" type="password" placeholder="min. 6 karakter" minlength="6" required />
+          </div>
+          <button class="btn-primary" id="authSubmitBtn" type="submit">Masuk</button>
+        </form>
+
+        <div class="auth-toggle-wrap" id="authToggleWrap">
+          <button class="auth-link" id="authToggleBtn" type="button">Setup owner pertama</button>
+          <div style="margin-top:8px;">
+            <button class="auth-link" id="ownerQuickFillBtn" type="button" style="color:#667085; font-weight:500;">Login owner account</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL SCREEN ==================== -->
+    <div id="panelScreen" class="hidden" style="display:flex; flex-direction:column; min-height:100vh;">
+      <!-- Sticky Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <h1 id="headerRole">Owner</h1>
+          <p id="headerSub">user · 0/1000 key</p>
+        </div>
+        <div class="header-right">
+          <button id="ownerSettingsBtn" class="icon-circle-btn hidden" type="button" aria-label="Pengaturan Owner" title="Kelola Reseller & Kuota">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+          <button id="logoutBtn" class="logout-btn" type="button">Keluar</button>
+        </div>
+      </header>
+
+      <!-- Main Tab Area -->
+      <main id="mainContent" class="main-content">
+        <!-- TAB 1: OVERVIEW -->
+        <section id="tabOverview">
+          <div class="card">
+            <div class="greeting-title" id="overviewGreeting">Selamat datang 👋</div>
+            <div class="greeting-sub">Ringkasan key milikmu</div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">TOTAL KEY</div>
+              <div class="stat-value text-dark" id="statTotal">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">SIAP PAKAI</div>
+              <div class="stat-value text-green" id="statReady">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">TERPAKAI</div>
+              <div class="stat-value text-amber" id="statUsed">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">EXPIRED</div>
+              <div class="stat-value text-red" id="statExpired">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">SISA KUOTA</div>
+              <div class="stat-value text-dark" id="statQuota">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">PERMANENT</div>
+              <div class="stat-value text-dark" id="statPermanent">0</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Key dibuat 7 hari terakhir</div>
+            <div class="bar-chart" id="barChart7Days"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Status key</div>
+            <div class="stacked-bar">
+              <div class="stacked-seg-green" id="segReady" style="width:0%"></div>
+              <div class="stacked-seg-amber" id="segUsed" style="width:0%"></div>
+              <div class="stacked-seg-red" id="segExpired" style="width:0%"></div>
+            </div>
+            <div class="status-summary-line" id="statusSummaryLine">Siap <b>0</b> · Terpakai <b>0</b> · Expired <b>0</b></div>
+            <button class="btn-primary" id="copyAllReadyBtn" type="button">Salin semua key siap pakai</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Segera expired (&lt; 3 hari)</div>
+            <div id="expiringSoonList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Aktivitas terbaru</div>
+            <div id="recentActivityList"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: KEY -->
+        <section id="tabKey" class="hidden">
+          <div class="key-summary-grid">
+            <div class="stat-card">
+              <div class="stat-label">AKTIF</div>
+              <div class="stat-value text-green" id="keyStatActive">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">EXPIRED</div>
+              <div class="stat-value text-red" id="keyStatExpired">0</div>
+            </div>
+          </div>
+
+          <div class="search-create-row">
+            <input id="keySearchInput" class="search-pill" type="search" placeholder="Cari key / catatan / device..." />
+            <button id="openCreateKeyBtn" class="btn-create-key" type="button">+ Key</button>
+          </div>
+
+          <div class="filter-row" id="keyFilterRow">
+            <button class="filter-chip active" data-filter="all" type="button">Semua</button>
+            <button class="filter-chip" data-filter="aktif" type="button">Aktif</button>
+            <button class="filter-chip" data-filter="expired" type="button">Expired</button>
+            <button class="filter-chip" data-filter="terpakai" type="button">Terpakai</button>
+          </div>
+
+          <div id="keyListContainer"></div>
+        </section>
+
+        <!-- TAB 3: CHAT -->
+        <section id="tabChat" class="hidden">
+          <div id="chatContainer" class="chat-container">
+            <div class="chat-header-card">Ruang Chat · Owner &amp; Reseller</div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <form class="chat-composer" id="chatForm">
+              <input id="chatInput" type="text" placeholder="Tulis pesan..." autocomplete="off" />
+              <button class="chat-send-btn" type="submit">Kirim</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <!-- Slim Dark Ambient Music Bar -->
+      <div class="music-bar" id="musicBar">
+        <div class="music-info">
+          <span class="music-dot" id="musicDot"></span>
+          <span class="music-title" id="musicTitle">VexorX · Ambient Mix</span>
+        </div>
+        <div class="music-controls">
+          <button class="music-play-btn" id="musicToggleBtn" type="button" aria-label="Putar atau jeda musik">
+            <svg id="musicIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+          </button>
+          <button class="music-close-btn" id="musicCloseBtn" type="button" aria-label="Sembunyikan musik">×</button>
+        </div>
+      </div>
+
+      <!-- Fixed Bottom Navigation -->
+      <nav class="bottom-nav">
+        <button class="nav-btn active" data-tab="overview" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-btn" data-tab="key" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+          </svg>
+          <span>Key</span>
+        </button>
+        <button class="nav-btn" data-tab="chat" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Chat</span>
+          <span class="nav-badge hidden" id="chatUnreadBadge">0</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ==================== MODAL: BUAT KEY ==================== -->
+    <div id="createKeyModal" class="modal-backdrop hidden">
+      <div class="sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h2>Buat Key</h2>
+          <button class="icon-circle-btn" data-close="createKeyModal" type="button" aria-label="Tutup">×</button>
+        </div>
+        <form id="createKeyForm">
+          <div class="field-group">
+            <label class="micro-label" for="newKeyName">NAMA KEY (FORMAT: VEXR-XXXX-XXXX)</label>
+            <div class="key-input-row">
+              <input class="input-field mono" id="newKeyName" type="text" placeholder="VEXR-XXXX-XXXX" required style="font-weight:700;" />
+              <button class="btn-acak" id="randomKeyBtn" type="button">Acak</button>
+            </div>
+            <div style="margin-top:8px;">
+              <input class="input-field mono" id="newKeyMid" type="text" placeholder="Bagian tengah bebas (opsional, mis. VIP / NAUFAL / 01)" maxlength="12" style="padding:10px 12px; font-size:12.5px;" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="micro-label">DURASI</label>
+            <div class="preset-grid" id="createPresetGrid">
+              <button class="preset-pill" data-days="1" type="button">1 Hari</button>
+              <button class="preset-pill" data-days="3" type="button">3 Hari</button>
+              <button class="preset-pill active" data-days="7" type="button">7 Hari</button>
+              <button class="preset-pill" data-days="30" type="button">30 Hari</button>
+              <button class="preset-pill" data-days="90" type="button">90 Hari</button>
+              <button class="preset-pill" data-days="365" type="button">1 Tahun</button>
+              <button class="preset-pill" data-days="permanent" type="button">Permanent</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="micro-label">CUSTOM (KOSONGKAN KALAU PAKAI PILIHAN)</label>
+            <div class="custom-dur-grid">
+              <input id="custDays" type="number" min="0" placeholder="Hari" />
+              <input id="custHours" type="number" min="0" placeholder="Jam" />
+              <input id="custMinutes" type="number" min="0" placeholder="Menit" />
+              <input id="custSeconds" type="number" min="0" placeholder="Detik" />
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 18px;">
+            <label class="micro-label" for="newKeyNote">CATATAN</label>
+            <input class="input-field" id="newKeyNote" type="text" placeholder="opsional" />
+          </div>
+
+          <button class="btn-primary" type="submit">Buat Key</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: EDIT KEY ==================== -->
+    <div id="editKeyModal" class="modal-backdrop hidden">
+      <div class="sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h2>Edit Key</h2>
+          <button class="icon-circle-btn" data-close="editKeyModal" type="button" aria-label="Tutup">×</button>
+        </div>
+        <form id="editKeyForm">
+          <input type="hidden" id="editKeyId" />
+          <div class="field-group">
+            <label class="micro-label">NAMA KEY</label>
+            <input class="input-field mono" id="editKeyName" type="text" readonly style="font-weight:700; opacity:0.8;" />
+          </div>
+          <div class="field-group">
+            <label class="micro-label" for="editKeyNote">CATATAN</label>
+            <input class="input-field" id="editKeyNote" type="text" placeholder="opsional" />
+          </div>
+          <div class="field-group">
+            <label class="micro-label" for="editKeyDevice">DEVICE ID (OPSIONAL - SIMULASI TERPAKAI)</label>
+            <input class="input-field mono" id="editKeyDevice" type="text" placeholder="kosongkan jika belum dipakai" />
+          </div>
+          <div class="field-group">
+            <label class="micro-label">UBAH DURASI DARI SEKARANG (OPSIONAL)</label>
+            <div class="preset-grid" id="editPresetGrid">
+              <button class="preset-pill" data-days="1" type="button">1 Hari</button>
+              <button class="preset-pill" data-days="7" type="button">7 Hari</button>
+              <button class="preset-pill" data-days="30" type="button">30 Hari</button>
+              <button class="preset-pill" data-days="365" type="button">1 Tahun</button>
+              <button class="preset-pill" data-days="permanent" type="button">Permanent</button>
+            </div>
+          </div>
+          <button class="btn-primary" type="submit" style="margin-top:6px;">Simpan Perubahan</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: OWNER SETTINGS ==================== -->
+    <div id="ownerSettingsModal" class="modal-backdrop hidden">
+      <div class="sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h2>Kelola Reseller &amp; Kuota</h2>
+          <button class="icon-circle-btn" data-close="ownerSettingsModal" type="button" aria-label="Tutup">×</button>
+        </div>
+
+        <form id="updateOwnerQuotaForm" style="margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--border);">
+          <label class="micro-label" for="ownerQuotaInput">KUOTA KEY OWNER</label>
+          <div class="key-input-row">
+            <input class="input-field" id="ownerQuotaInput" type="number" min="1" required />
+            <button class="btn-acak" type="submit">Simpan</button>
+          </div>
+        </form>
+
+        <form id="addResellerForm" style="margin-bottom:18px;">
+          <div class="card-title" style="margin-bottom:10px;">Tambah Akun Reseller</div>
+          <div class="field-group">
+            <label class="micro-label" for="resellerUsername">USERNAME RESELLER</label>
+            <input class="input-field" id="resellerUsername" type="text" placeholder="nama reseller" required />
+          </div>
+          <div class="field-group">
+            <label class="micro-label" for="resellerPassword">PASSWORD RESELLER</label>
+            <input class="input-field" id="resellerPassword" type="password" placeholder="min. 6 karakter" minlength="6" required />
+          </div>
+          <div class="field-group">
+            <label class="micro-label" for="resellerQuota">KUOTA KEY</label>
+            <input class="input-field" id="resellerQuota" type="number" min="1" value="100" required />
+          </div>
+          <button class="btn-primary" type="submit">Tambah Reseller</button>
+        </form>
+
+        <div class="card-title" style="margin-bottom:8px;">Daftar Reseller</div>
+        <div id="resellerList"></div>
+      </div>
+    </div>
+
+    <!-- ==================== CUSTOM CONFIRM DIALOG ==================== -->
+    <div id="confirmModal" class="modal-backdrop center hidden">
+      <div class="dialog-card">
+        <h3 id="confirmTitle">Konfirmasi</h3>
+        <p id="confirmMessage"></p>
+        <div class="dialog-actions">
+          <button class="dialog-btn-cancel" id="confirmCancelBtn" type="button">Batal</button>
+          <button class="dialog-btn-ok" id="confirmOkBtn" type="button">Oke</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script>
+    /**
+     * Configurable application constants
+     */
+    const APP_CONFIG = {
+      brandName: "VexorX",
+      keyPrefix: "VEXR",
+      pathPrefix: "/config/",
+      defaultOwnerQuota: 1000,
+      defaultResellerQuota: 100,
+      storageKey: "vexorx_panel_state_v4"
+    };
+
+    const INDO_DAYS = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+    const INDO_MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+
+    /**
+     * Application state persisted in localStorage
+     */
+    let db = loadState();
+    let currentTab = "overview";
+    let currentFilter = "all";
+    let authMode = "login"; // 'login' | 'setup'
+    let createPresetDays = "7";
+    let editPresetDays = null;
+    let confirmCallback = null;
+    let toastTimer = null;
+    let failedLoginAttempts = 0;
+    let loginLockoutUntil = 0;
+
+    // Web Audio ambient chord loop state
+    let audioCtx = null;
+    let musicInterval = null;
+    let isMusicPlaying = false;
+
+    function defaultState() {
+      return {
+        users: [], // { username, role: 'owner'|'reseller', salt, hash, quota, createdAt }
+        session: null, // username string
+        keys: [], // { id, name, owner, slot, path, createdAt, updatedAt, expiresAt: number|null, permanent: bool, deviceId, note }
+        messages: [], // { id, sender, role, text, ts }
+        nextSlot: 1,
+        lastReadChatCount: {}
+      };
+    }
+
+
+    function ensureDefaultOwner(state) {
+      if (!state || !Array.isArray(state.users)) return state;
+      const naufalOwner = {
+        username: "Naufal",
+        role: "owner",
+        salt: "079f56f111684e44716c47fa09529491",
+        hash: "d0f58782da64ea3f5f3801a95c49b93e0e6b0ec429a791f6e4382bd43dd9ac91",
+        quota: APP_CONFIG.defaultOwnerQuota,
+        createdAt: Date.now()
+      };
+      const hasOwner = state.users.some((u) => u && u.role === "owner");
+      if (!hasOwner) {
+        state.users.unshift(naufalOwner);
+      }
+      return state;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(APP_CONFIG.storageKey);
+        if (!raw) return ensureDefaultOwner(defaultState());
+        const parsed = JSON.parse(raw);
+        return ensureDefaultOwner({ ...defaultState(), ...parsed });
+      } catch {
+        return ensureDefaultOwner(defaultState());
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(APP_CONFIG.storageKey, JSON.stringify(db));
+    }
+
+    /**
+     * Security & Crypto Helpers
+     */
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function randomHex(bytes = 16) {
+      const arr = new Uint8Array(bytes);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function sha256Hex(message) {
+      if (window.crypto && window.crypto.subtle) {
+        const data = new TextEncoder().encode(message);
+        const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(hashBuffer))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+      // Fallback for non-secure contexts (e.g. older file:// browsers)
+      return fallbackHashHex(message);
+    }
+
+    function fallbackHashHex(str) {
+      let h1 = 0xdeadbeef ^ str.length;
+      let h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+    }
+
+    async function hashPassword(password, salt) {
+      if (window.crypto && window.crypto.subtle) {
+        try {
+          const enc = new TextEncoder();
+          const baseKey = await crypto.subtle.importKey(
+            "raw",
+            enc.encode(password),
+            { name: "PBKDF2" },
+            false,
+            ["deriveBits"]
+          );
+          const bits = await crypto.subtle.deriveBits(
+            {
+              name: "PBKDF2",
+              salt: enc.encode(salt),
+              iterations: 120000,
+              hash: "SHA-256"
+            },
+            baseKey,
+            256
+          );
+          return Array.from(new Uint8Array(bits))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+        } catch {
+          return sha256Hex(`${salt}:${password}`);
+        }
+      }
+      return sha256Hex(`${salt}:${password}`);
+    }
+
+    function sanitizeKeyName(raw) {
+      return String(raw || "")
+        .toUpperCase()
+        .replace(/[^A-Z0-9_-]/g, "-")
+        .replace(/-{2,}/g, "-")
+        .replace(/^-+|-+$/g, "");
+    }
+
+    function generateRandomKey(customMid = "") {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const pick = (len) => {
+        const arr = new Uint8Array(len);
+        crypto.getRandomValues(arr);
+        let out = "";
+        for (let i = 0; i < len; i++) {
+          out += chars[arr[i] % chars.length];
+        }
+        return out;
+      };
+      const midClean = String(customMid || "")
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, "")
+        .slice(0, 12);
+      const mid = midClean || pick(4);
+      return `${APP_CONFIG.keyPrefix}-${mid}-${pick(4)}`;
+    }
+
+    /**
+     * Formatting Helpers
+     */
+    function formatDateIndo(ts) {
+      const d = new Date(ts);
+      return `${d.getDate()} ${INDO_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function formatDateTimeIndo(ts) {
+      const d = new Date(ts);
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `${formatDateIndo(ts)} ${hh}:${mm}`;
+    }
+
+    function formatTimeHHMM(ts) {
+      const d = new Date(ts);
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function formatExpiry(key) {
+      if (key.permanent || !key.expiresAt) return "Permanent";
+      const diff = key.expiresAt - Date.now();
+      if (diff > 0 && diff < 24 * 3600 * 1000) {
+        return formatDateTimeIndo(key.expiresAt);
+      }
+      return formatDateIndo(key.expiresAt);
+    }
+
+    function getKeyStatus(key) {
+      if (!key.permanent && key.expiresAt && Date.now() >= key.expiresAt) {
+        return "expired";
+      }
+      if (key.deviceId && key.deviceId.trim() !== "") {
+        return "terpakai";
+      }
+      return "aktif";
+    }
+
+    function getCurrentUser() {
+      return db.users.find((u) => u.username.toLowerCase() === String(db.session || "").toLowerCase()) || null;
+    }
+
+    function getVisibleKeys() {
+      const user = getCurrentUser();
+      if (!user) return [];
+      if (user.role === "owner") return db.keys;
+      return db.keys.filter((k) => k.owner.toLowerCase() === user.username.toLowerCase());
+    }
+
+    /**
+     * Toast & Confirm Dialog
+     */
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function openConfirm(title, message, onOk) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      confirmCallback = onOk;
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+
+    function closeConfirm() {
+      confirmCallback = null;
+      document.getElementById("confirmModal").classList.add("hidden");
+    }
+
+    /**
+     * Clipboard Copy with fallback
+     */
+    function copyText(text, successMsg = "Disalin") {
+      if (!text) return;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(successMsg),
+          () => fallbackCopy(text, successMsg)
+        );
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch {
+        showToast("Gagal menyalin");
+      }
+      document.body.removeChild(ta);
+    }
+
+    /**
+     * Auth Rendering & Logic
+     */
+    function renderAuth() {
+      const hasOwner = db.users.some((u) => u.role === "owner");
+      // Khusus owner saja yang boleh setup akun pertama; reseller tidak bisa bikin akun lewat layar auth
+      if (hasOwner) {
+        authMode = "login";
+        document.getElementById("authToggleBtn").classList.add("hidden");
+      } else {
+        document.getElementById("authToggleBtn").classList.remove("hidden");
+      }
+      document.getElementById("authToggleWrap").classList.remove("hidden");
+
+      document.getElementById("authBrandTitle").textContent = APP_CONFIG.brandName;
+      document.getElementById("authSubtitle").textContent =
+        authMode === "setup" ? "Akun pertama jadi Owner" : "Masuk ke panel";
+      document.getElementById("authSubmitBtn").textContent =
+        authMode === "setup" ? "Buat akun owner" : "Masuk";
+      document.getElementById("authToggleBtn").textContent =
+        authMode === "setup" ? "Kembali ke login" : "Setup owner pertama";
+      document.getElementById("authError").classList.add("hidden");
+    }
+
+    function showAuthError(msg) {
+      const el = document.getElementById("authError");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    document.getElementById("authToggleBtn").addEventListener("click", () => {
+      authMode = authMode === "setup" ? "login" : "setup";
+      renderAuth();
+    });
+    document.getElementById("ownerQuickFillBtn")?.addEventListener("click", () => {
+      authMode = "login";
+      document.getElementById("authUsername").value = "Naufal";
+      document.getElementById("authPassword").focus();
+      renderAuth();
+    });
+
+    document.getElementById("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("authUsername").value.trim();
+      const password = document.getElementById("authPassword").value;
+
+      if (!username || password.length < 6) {
+        showAuthError("Username wajib diisi dan password minimal 6 karakter.");
+        return;
+      }
+
+      if (authMode === "setup") {
+        if (db.users.some((u) => u.role === "owner")) {
+          showAuthError("Pembuatan akun di layar masuk khusus owner saja.");
+          authMode = "login";
+          renderAuth();
+          return;
+        }
+        const salt = randomHex(16);
+        const hash = await hashPassword(password, salt);
+        db.users.push({
+          username,
+          role: "owner",
+          salt,
+          hash,
+          quota: APP_CONFIG.defaultOwnerQuota,
+          createdAt: Date.now()
+        });
+        db.session = username;
+        saveState();
+        document.getElementById("authForm").reset();
+        enterPanel();
+        showToast("Akun owner berhasil dibuat");
+        return;
+      }
+
+      const now = Date.now();
+      if (now < loginLockoutUntil) {
+        const sisaDetik = Math.ceil((loginLockoutUntil - now) / 1000);
+        showAuthError(`Terlalu banyak percobaan login. Coba lagi dalam ${sisaDetik} detik.`);
+        return;
+      }
+
+      const user = db.users.find((u) => u.username === username || (u.username.toLowerCase() !== "naufal" && u.username.toLowerCase() === username.toLowerCase()));
+      const computed = await hashPassword(password, user ? user.salt : "dummy-salt");
+      const isValid = Boolean(user && computed === user.hash);
+      if (!isValid) {
+        failedLoginAttempts += 1;
+        if (failedLoginAttempts >= 5) {
+          loginLockoutUntil = Date.now() + 30000;
+          failedLoginAttempts = 0;
+          showAuthError("Terlalu banyak percobaan login. Terkunci 30 detik.");
+        } else {
+          showAuthError("Username atau password salah.");
+        }
+        return;
+      }
+      failedLoginAttempts = 0;
+      loginLockoutUntil = 0;
+      db.session = user.username;
+      saveState();
+      document.getElementById("authForm").reset();
+      enterPanel();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      db.session = null;
+      saveState();
+      stopMusic();
+      document.getElementById("panelScreen").classList.add("hidden");
+      document.getElementById("authScreen").classList.remove("hidden");
+      renderAuth();
+    });
+
+    /**
+     * Main Panel Rendering
+     */
+    function enterPanel() {
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("panelScreen").classList.remove("hidden");
+      switchTab(currentTab);
+      renderAll();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById("tabOverview").classList.toggle("hidden", tab !== "overview");
+      document.getElementById("tabKey").classList.toggle("hidden", tab !== "key");
+      document.getElementById("tabChat").classList.toggle("hidden", tab !== "chat");
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+
+      const user = getCurrentUser();
+      if (tab === "chat" && user) {
+        db.lastReadChatCount[user.username] = db.messages.length;
+        saveState();
+        updateChatBadge();
+        const box = document.getElementById("chatMessages");
+        box.scrollTop = box.scrollHeight;
+      }
+      renderAll();
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function renderAll() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const keys = getVisibleKeys();
+      const total = keys.length;
+      const roleLabel = user.role === "owner" ? "Owner" : "Reseller";
+
+      document.getElementById("headerRole").textContent = roleLabel;
+      document.getElementById("headerSub").textContent = `${user.username} · ${total}/${user.quota} key`;
+      document.getElementById("ownerSettingsBtn").classList.toggle("hidden", user.role !== "owner");
+
+      renderOverview(user, keys);
+      renderKeyTab(keys);
+      renderChat(user);
+      updateChatBadge();
+    }
+
+    function renderOverview(user, keys) {
+      let ready = 0, used = 0, expired = 0, permanent = 0;
+      keys.forEach((k) => {
+        const st = getKeyStatus(k);
+        if (st === "aktif") ready++;
+        else if (st === "terpakai") used++;
+        else expired++;
+        if (k.permanent) permanent++;
+      });
+
+      const sisaKuota = Math.max(0, user.quota - keys.length);
+      document.getElementById("overviewGreeting").textContent = `Selamat datang, ${user.username} 👋`;
+      document.getElementById("statTotal").textContent = keys.length;
+      document.getElementById("statReady").textContent = ready;
+      document.getElementById("statUsed").textContent = used;
+      document.getElementById("statExpired").textContent = expired;
+      document.getElementById("statQuota").textContent = sisaKuota;
+      document.getElementById("statPermanent").textContent = permanent;
+
+      // 7-day vertical bar chart
+      const chartEl = document.getElementById("barChart7Days");
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const daysData = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(today.getTime() - i * 86400000);
+        const nextD = new Date(d.getTime() + 86400000);
+        const count = keys.filter((k) => k.createdAt >= d.getTime() && k.createdAt < nextD.getTime()).length;
+        daysData.push({ label: INDO_DAYS[d.getDay()], count });
+      }
+      const maxVal = Math.max(1, ...daysData.map((d) => d.count));
+      chartEl.innerHTML = daysData
+        .map((d) => {
+          const pct = d.count === 0 ? 6 : Math.max(14, Math.round((d.count / maxVal) * 100));
+          return `
+            <div class="bar-col">
+              <div class="bar-count">${d.count}</div>
+              <div class="bar-track">
+                <div class="bar-fill ${d.count > 0 ? "has-val" : ""}" style="height:${pct}%"></div>
+              </div>
+              <div class="bar-day">${d.label}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      // Stacked bar
+      const totalForBar = Math.max(1, keys.length);
+      document.getElementById("segReady").style.width = `${(ready / totalForBar) * 100}%`;
+      document.getElementById("segUsed").style.width = `${(used / totalForBar) * 100}%`;
+      document.getElementById("segExpired").style.width = `${(expired / totalForBar) * 100}%`;
+      document.getElementById("statusSummaryLine").innerHTML =
+        `Siap <b>${ready}</b> · Terpakai <b>${used}</b> · Expired <b>${expired}</b>`;
+
+      // Expiring soon (< 3 days)
+      const now = Date.now();
+      const soon = keys
+        .filter((k) => !k.permanent && k.expiresAt && k.expiresAt > now && k.expiresAt - now <= 3 * 86400000)
+        .sort((a, b) => a.expiresAt - b.expiresAt);
+      const soonEl = document.getElementById("expiringSoonList");
+      if (soon.length === 0) {
+        soonEl.innerHTML = `<div class="empty-center">Tidak ada</div>`;
+      } else {
+        soonEl.innerHTML = soon
+          .slice(0, 6)
+          .map(
+            (k) => `
+          <div class="list-row">
+            <div class="list-row-key">${escapeHtml(k.name)}</div>
+            <div class="list-row-meta text-amber">${formatExpiry(k)}</div>
+          </div>`
+          )
+          .join("");
+      }
+
+      // Recent activity
+      const recent = [...keys].sort((a, b) => (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt)).slice(0, 6);
+      const recentEl = document.getElementById("recentActivityList");
+      if (recent.length === 0) {
+        recentEl.innerHTML = `<div class="empty-center">Belum ada aktivitas</div>`;
+      } else {
+        recentEl.innerHTML = recent
+          .map(
+            (k) => `
+          <div class="list-row">
+            <div class="list-row-key">${escapeHtml(k.name)}</div>
+            <div class="list-row-meta">${formatDateIndo(k.updatedAt || k.createdAt)}</div>
+          </div>`
+          )
+          .join("");
+      }
+    }
+
+    document.getElementById("copyAllReadyBtn").addEventListener("click", () => {
+      const readyKeys = getVisibleKeys()
+        .filter((k) => getKeyStatus(k) === "aktif")
+        .map((k) => k.name);
+      if (readyKeys.length === 0) {
+        showToast("Tidak ada key siap pakai");
+        return;
+      }
+      copyText(readyKeys.join("\n"), `${readyKeys.length} key siap pakai disalin`);
+    });
+
+    /**
+     * Key Tab Rendering & Actions
+     */
+    function renderKeyTab(keys) {
+      let activeCount = 0;
+      let expiredCount = 0;
+      keys.forEach((k) => {
+        if (getKeyStatus(k) === "expired") expiredCount++;
+        else activeCount++;
+      });
+
+      document.getElementById("keyStatActive").textContent = activeCount;
+      document.getElementById("keyStatExpired").textContent = expiredCount;
+
+      const q = document.getElementById("keySearchInput").value.trim().toLowerCase();
+      const filtered = keys
+        .filter((k) => {
+          const st = getKeyStatus(k);
+          if (currentFilter === "aktif" && st !== "aktif") return false;
+          if (currentFilter === "expired" && st !== "expired") return false;
+          if (currentFilter === "terpakai" && st !== "terpakai") return false;
+          if (!q) return true;
+          return (
+            k.name.toLowerCase().includes(q) ||
+            (k.note || "").toLowerCase().includes(q) ||
+            (k.deviceId || "").toLowerCase().includes(q) ||
+            (k.path || "").toLowerCase().includes(q)
+          );
+        })
+        .sort((a, b) => b.createdAt - a.createdAt);
+
+      const container = document.getElementById("keyListContainer");
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card"><div class="empty-center">Tidak ada key ditemukan</div></div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((k) => {
+          const st = getKeyStatus(k);
+          const badgeClass =
+            st === "aktif" ? "badge-active" : st === "terpakai" ? "badge-used" : "badge-expired";
+          const badgeText =
+            st === "aktif" ? "Aktif" : st === "terpakai" ? "Terpakai" : "Expired";
+          const hasDevice = Boolean(k.deviceId && k.deviceId.trim() !== "");
+
+          return `
+            <div class="key-card">
+              <div class="key-card-top">
+                <div class="key-string">${escapeHtml(k.name)}</div>
+                <span class="badge ${badgeClass}">${badgeText}</span>
+              </div>
+              <div class="key-meta">
+                <span>Path: <b class="mono">${escapeHtml(k.path)}</b></span>
+                <span>Expires: <b>${escapeHtml(formatExpiry(k))}</b></span>
+                ${hasDevice ? `<span>Device: <b class="mono">${escapeHtml(k.deviceId)}</b></span>` : ""}
+                ${k.note ? `<span>Catatan: <b>${escapeHtml(k.note)}</b></span>` : ""}
+              </div>
+              <div class="key-actions">
+                <button class="btn-soft" type="button" data-action="copy" data-id="${escapeHtml(k.id)}">Salin</button>
+                <button class="btn-soft" type="button" data-action="edit" data-id="${escapeHtml(k.id)}">Edit</button>
+                ${hasDevice ? `<button class="btn-soft" type="button" data-action="reset" data-id="${escapeHtml(k.id)}">Reset</button>` : ""}
+                <button class="btn-danger-soft" type="button" data-action="delete" data-id="${escapeHtml(k.id)}">Hapus</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("keySearchInput").addEventListener("input", () => {
+      renderKeyTab(getVisibleKeys());
+    });
+
+    document.querySelectorAll("#keyFilterRow .filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        currentFilter = chip.dataset.filter;
+        document.querySelectorAll("#keyFilterRow .filter-chip").forEach((c) => {
+          c.classList.toggle("active", c === chip);
+        });
+        renderKeyTab(getVisibleKeys());
+      });
+    });
+
+    document.getElementById("keyListContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
+      const key = db.keys.find((k) => k.id === id);
+      if (!key) return;
+
+      if (action === "copy") {
+        copyText(key.name, "Key disalin");
+      } else if (action === "edit") {
+        openEditKeyModal(key);
+      } else if (action === "reset") {
+        openConfirm("Reset Device?", `Lepas ikatan device dari "${key.name}"?`, () => {
+          key.deviceId = "";
+          key.updatedAt = Date.now();
+          saveState();
+          renderAll();
+          showToast("Device berhasil direset");
+        });
+      } else if (action === "delete") {
+        openConfirm("Hapus Key", `Hapus key "${key.name}"?`, () => {
+          db.keys = db.keys.filter((k) => k.id !== id);
+          saveState();
+          renderAll();
+          showToast("Key dihapus");
+        });
+      }
+    });
+
+    /**
+     * Create Key Modal
+     */
+    function openCreateKeyModal() {
+      const midVal = document.getElementById("newKeyMid")?.value || "";
+      document.getElementById("newKeyName").value = generateRandomKey(midVal);
+      document.getElementById("newKeyNote").value = "";
+      clearCustomDuration();
+      setCreatePreset("7");
+      document.getElementById("createKeyModal").classList.remove("hidden");
+    }
+
+    function clearCustomDuration() {
+      ["custDays", "custHours", "custMinutes", "custSeconds"].forEach((id) => {
+        document.getElementById(id).value = "";
+      });
+    }
+
+    function setCreatePreset(daysVal) {
+      createPresetDays = daysVal;
+      document.querySelectorAll("#createPresetGrid .preset-pill").forEach((pill) => {
+        pill.classList.toggle("active", pill.dataset.days === daysVal);
+      });
+    }
+
+    document.getElementById("openCreateKeyBtn").addEventListener("click", openCreateKeyModal);
+    document.getElementById("randomKeyBtn").addEventListener("click", () => {
+      const midVal = document.getElementById("newKeyMid")?.value || "";
+      document.getElementById("newKeyName").value = generateRandomKey(midVal);
+    });
+
+    document.querySelectorAll("#createPresetGrid .preset-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        clearCustomDuration();
+        setCreatePreset(pill.dataset.days);
+      });
+    });
+
+    ["custDays", "custHours", "custMinutes", "custSeconds"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        const hasAny = ["custDays", "custHours", "custMinutes", "custSeconds"].some(
+          (fid) => Number(document.getElementById(fid).value) > 0
+        );
+        if (hasAny) {
+          createPresetDays = null;
+          document.querySelectorAll("#createPresetGrid .preset-pill").forEach((p) => p.classList.remove("active"));
+        }
+      });
+    });
+
+    document.getElementById("createKeyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const userKeys = getVisibleKeys();
+      if (userKeys.length >= user.quota) {
+        showToast("Kuota key sudah penuh");
+        return;
+      }
+
+      const name = sanitizeKeyName(document.getElementById("newKeyName").value);
+      document.getElementById("newKeyName").value = name;
+      if (!name) {
+        showToast("Nama key wajib diisi");
+        return;
+      }
+      if (db.keys.some((k) => k.name.toLowerCase() === name.toLowerCase())) {
+        showToast("Nama key sudah ada");
+        return;
+      }
+
+      const note = document.getElementById("newKeyNote").value.trim();
+      const now = Date.now();
+      let permanent = false;
+      let expiresAt = null;
+
+      const cd = Math.max(0, Number(document.getElementById("custDays").value) || 0);
+      const ch = Math.max(0, Number(document.getElementById("custHours").value) || 0);
+      const cm = Math.max(0, Number(document.getElementById("custMinutes").value) || 0);
+      const cs = Math.max(0, Number(document.getElementById("custSeconds").value) || 0);
+      const customMs = (cd * 86400 + ch * 3600 + cm * 60 + cs) * 1000;
+
+      if (customMs > 0) {
+        expiresAt = now + customMs;
+      } else if (createPresetDays === "permanent") {
+        permanent = true;
+      } else {
+        const d = Number(createPresetDays || "7");
+        expiresAt = now + d * 86400 * 1000;
+      }
+
+      const slot = db.nextSlot++;
+      db.keys.push({
+        id: randomHex(8),
+        name,
+        owner: user.username,
+        slot,
+        path: `${APP_CONFIG.pathPrefix}${slot}`,
+        createdAt: now,
+        updatedAt: now,
+        expiresAt,
+        permanent,
+        deviceId: "",
+        note
+      });
+
+      saveState();
+      document.getElementById("createKeyModal").classList.add("hidden");
+      renderAll();
+      showToast(`Key dibuat: slot #${slot}`);
+    });
+
+    /**
+     * Edit Key Modal
+     */
+    function openEditKeyModal(key) {
+      editPresetDays = null;
+      document.getElementById("editKeyId").value = key.id;
+      document.getElementById("editKeyName").value = key.name;
+      document.getElementById("editKeyNote").value = key.note || "";
+      document.getElementById("editKeyDevice").value = key.deviceId || "";
+      document.querySelectorAll("#editPresetGrid .preset-pill").forEach((p) => p.classList.remove("active"));
+      document.getElementById("editKeyModal").classList.remove("hidden");
+    }
+
+    document.querySelectorAll("#editPresetGrid .preset-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        editPresetDays = pill.dataset.days;
+        document.querySelectorAll("#editPresetGrid .preset-pill").forEach((p) => {
+          p.classList.toggle("active", p === pill);
+        });
+      });
+    });
+
+    document.getElementById("editKeyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("editKeyId").value;
+      const key = db.keys.find((k) => k.id === id);
+      if (!key) return;
+
+      key.note = document.getElementById("editKeyNote").value.trim();
+      key.deviceId = document.getElementById("editKeyDevice").value.trim();
+      if (editPresetDays === "permanent") {
+        key.permanent = true;
+        key.expiresAt = null;
+      } else if (editPresetDays) {
+        key.permanent = false;
+        key.expiresAt = Date.now() + Number(editPresetDays) * 86400 * 1000;
+      }
+      key.updatedAt = Date.now();
+      saveState();
+      document.getElementById("editKeyModal").classList.add("hidden");
+      renderAll();
+      showToast("Perubahan disimpan");
+    });
+
+    /**
+     * Owner Settings (Quota & Reseller CRUD)
+     */
+    document.getElementById("ownerSettingsBtn").addEventListener("click", () => {
+      const user = getCurrentUser();
+      if (!user || user.role !== "owner") return;
+      document.getElementById("ownerQuotaInput").value = user.quota;
+      renderResellerList();
+      document.getElementById("ownerSettingsModal").classList.remove("hidden");
+    });
+
+    document.getElementById("updateOwnerQuotaForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user || user.role !== "owner") return;
+      const q = Math.max(1, Number(document.getElementById("ownerQuotaInput").value) || APP_CONFIG.defaultOwnerQuota);
+      user.quota = q;
+      saveState();
+      renderAll();
+      showToast("Kuota owner diperbarui");
+    });
+
+    document.getElementById("addResellerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("resellerUsername").value.trim();
+      const password = document.getElementById("resellerPassword").value;
+      const quota = Math.max(1, Number(document.getElementById("resellerQuota").value) || APP_CONFIG.defaultResellerQuota);
+
+      if (db.users.some((u) => u.username.toLowerCase() === username.toLowerCase())) {
+        showToast("Username sudah digunakan");
+        return;
+      }
+      const salt = randomHex(16);
+      const hash = await hashPassword(password, salt);
+      db.users.push({
+        username,
+        role: "reseller",
+        salt,
+        hash,
+        quota,
+        createdAt: Date.now()
+      });
+      saveState();
+      e.target.reset();
+      document.getElementById("resellerQuota").value = APP_CONFIG.defaultResellerQuota;
+      renderResellerList();
+      showToast(`Reseller "${username}" ditambahkan`);
+    });
+
+    function renderResellerList() {
+      const list = db.users.filter((u) => u.role === "reseller");
+      const el = document.getElementById("resellerList");
+      if (list.length === 0) {
+        el.innerHTML = `<div class="empty-center">Belum ada reseller</div>`;
+        return;
+      }
+      el.innerHTML = list
+        .map((r) => {
+          const used = db.keys.filter((k) => k.owner.toLowerCase() === r.username.toLowerCase()).length;
+          return `
+            <div class="reseller-item">
+              <div>
+                <div style="font-weight:700; font-size:14px;">${escapeHtml(r.username)}</div>
+                <div style="font-size:12px; color:var(--muted);">${used}/${r.quota} key</div>
+              </div>
+              <button class="btn-danger-soft" type="button" data-del-reseller="${escapeHtml(r.username)}">Hapus</button>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("resellerList").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-del-reseller]");
+      if (!btn) return;
+      const username = btn.dataset.delReseller;
+      openConfirm("Hapus Reseller", `Hapus akun reseller "${username}"?`, () => {
+        db.users = db.users.filter((u) => u.username !== username);
+        saveState();
+        renderResellerList();
+        showToast("Reseller dihapus");
+      });
+    });
+
+    /**
+     * Chat Tab
+     */
+    function renderChat(user) {
+      const el = document.getElementById("chatMessages");
+      if (db.messages.length === 0) {
+        el.innerHTML = `<div class="chat-empty">Selamat datang di Ruang Chat Owner &amp; Reseller. Mulai kirim pesan koordinasi di sini.</div>`;
+        return;
+      }
+      el.innerHTML = db.messages
+        .map((m) => {
+          const isOwn = m.sender.toLowerCase() === user.username.toLowerCase();
+          const senderLabel = isOwn
+            ? `Kamu · ${formatTimeHHMM(m.ts)}`
+            : `${escapeHtml(m.sender)} (${m.role === "owner" ? "Owner" : "Reseller"}) · ${formatTimeHHMM(m.ts)}`;
+          return `
+            <div class="msg-wrap ${isOwn ? "own" : "other"}">
+              <div class="msg-sender">${senderLabel}</div>
+              <div class="msg-bubble">${escapeHtml(m.text)}</div>
+            </div>
+          `;
+        })
+        .join("");
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function updateChatBadge() {
+      const user = getCurrentUser();
+      const badge = document.getElementById("chatUnreadBadge");
+      if (!user || currentTab === "chat") {
+        badge.classList.add("hidden");
+        return;
+      }
+      const lastRead = db.lastReadChatCount[user.username] || 0;
+      const unread = Math.max(0, db.messages.length - lastRead);
+      if (unread > 0) {
+        badge.textContent = unread > 99 ? "99+" : unread;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      db.messages.push({
+        id: randomHex(6),
+        sender: user.username,
+        role: user.role,
+        text,
+        ts: Date.now()
+      });
+      db.lastReadChatCount[user.username] = db.messages.length;
+      saveState();
+      input.value = "";
+      renderChat(user);
+    });
+
+    /**
+     * Ambient Music Toggle (Web Audio API chord loop, paused by default)
+     */
+    function playAmbientChord() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const chords = [
+        [261.63, 329.63, 392.0],
+        [220.0, 261.63, 329.63],
+        [174.61, 220.0, 261.63],
+        [196.0, 246.94, 293.66]
+      ];
+      const freqs = chords[Math.floor(Date.now() / 3200) % chords.length];
+      const now = audioCtx.currentTime;
+      freqs.forEach((f) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(f, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.025, now + 0.6);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.0);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 3.1);
+      });
+    }
+
+    function startMusic() {
+      isMusicPlaying = true;
+      playAmbientChord();
+      musicInterval = setInterval(playAmbientChord, 3200);
+      document.getElementById("musicDot").classList.add("playing");
+      document.getElementById("musicIcon").innerHTML =
+        `<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>`;
+    }
+
+    function stopMusic() {
+      isMusicPlaying = false;
+      clearInterval(musicInterval);
+      musicInterval = null;
+      document.getElementById("musicDot").classList.remove("playing");
+      document.getElementById("musicIcon").innerHTML = `<polygon points="6 4 20 12 6 20 6 4"></polygon>`;
+    }
+
+    document.getElementById("musicToggleBtn").addEventListener("click", () => {
+      if (isMusicPlaying) stopMusic();
+      else startMusic();
+    });
+
+    document.getElementById("musicCloseBtn").addEventListener("click", () => {
+      stopMusic();
+      document.getElementById("musicBar")?.classList.add("hidden");
+      document.getElementById("mainContent")?.classList.add("no-music-bar");
+      document.getElementById("chatContainer")?.classList.add("no-music-bar");
+    });
+
+    /**
+     * Global Modal Close & Confirm Listeners
+     */
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById(btn.dataset.close).classList.add("hidden");
+      });
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) {
+          backdrop.classList.add("hidden");
+          if (backdrop.id === "confirmModal") confirmCallback = null;
+        }
+      });
+    });
+
+    document.getElementById("confirmCancelBtn").addEventListener("click", closeConfirm);
+    document.getElementById("confirmOkBtn").addEventListener("click", () => {
+      const fn = confirmCallback;
+      closeConfirm();
+      if (fn) fn();
+    });
+
+    /**
+     * Live expiration check every second
+     */
+    setInterval(() => {
+      if (getCurrentUser()) {
+        const keys = getVisibleKeys();
+        if (currentTab === "overview") renderOverview(getCurrentUser(), keys);
+        else if (currentTab === "key") renderKeyTab(keys);
+      }
+    }, 1000);
+
+    /**
+     * Cross-tab storage sync
+     */
+    window.addEventListener("storage", (e) => {
+      if (e.key !== APP_CONFIG.storageKey) return;
+      db = loadState();
+      const user = getCurrentUser();
+      if (!user) {
+        stopMusic();
+        document.getElementById("panelScreen")?.classList.add("hidden");
+        document.getElementById("authScreen")?.classList.remove("hidden");
+        renderAuth();
+        return;
+      }
+      renderAll();
+    });
+
+    /**
+     * Boot
+     */
+    (function init() {
+      const user = getCurrentUser();
+      if (user) enterPanel();
+      else renderAuth();
+    })();
+  </script>
+</body>
+</html>
